@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Administración - Makeup Glamours</title>
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
+  <body>
+    <div id="nc-root"></div>
+    <script>
+      // Configuración de Netlify Identity
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", user => {
+          if (!user) {
+            window.netlifyIdentity.on("login", () => {
+              document.location.href = "/admin/";
+            });
+          }
+        });
+      }
+
+      // Cargar Netlify CMS de forma asíncrona
+      (async () => {
+        try {
+          // Cargar el script de Netlify CMS
+          const script = document.createElement('script');
+          script.src = 'https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js';
+          script.onload = () => {
+            // Inicializar CMS después de cargar
+            if (window.CMS) {
+              window.CMS.init({
+                config: {
+                  backend: {
+                    name: 'git-gateway',
+                    branch: 'main'
+                  },
+                  media_folder: 'public/images',
+                  public_folder: '/images',
+                  collections: [
+                    {
+                      name: 'site-config',
+                      label: 'Configuración del Sitio',
+                      files: [
+                        {
+                          file: 'content/site-config.json',
+                          label: 'Configuración General',
+                          name: 'siteConfig',
+                          fields: [
+                            { label: 'Nombre del Sitio', name: 'siteName', widget: 'string' },
+                            { label: 'Logo (Base64)', name: 'logo', widget: 'text' },
+                            { label: 'Número de WhatsApp', name: 'phoneNumber', widget: 'string' },
+                            { label: 'URL de Instagram', name: 'instagramUrl', widget: 'string' },
+                            { label: 'Velocidad del Slider (ms)', name: 'sliderSpeed', widget: 'number', value: 5000 },
+                            { label: 'Mostrar Productos Agotados', name: 'showSoldOut', widget: 'boolean', value: true }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              });
+            }
+          };
+          document.head.appendChild(script);
+        } catch (error) {
+          console.error('Error cargando Netlify CMS:', error);
+        }
+      })();
+    </script>
+  </body>
+</html>

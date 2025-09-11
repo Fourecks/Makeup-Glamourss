@@ -1,0 +1,97 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  # Configuración del sitio
+  - name: "site-config"
+    label: "Configuración del Sitio"
+    files:
+      - file: "content/site-config.json"
+        label: "Configuración General"
+        name: "siteConfig"
+        fields:
+          - {label: "Nombre del Sitio", name: "siteName", widget: "string"}
+          - {label: "Logo (Base64)", name: "logo", widget: "text"}
+          - {label: "Número de WhatsApp", name: "phoneNumber", widget: "string"}
+          - {label: "URL de Instagram", name: "instagramUrl", widget: "string"}
+          - {label: "Velocidad del Slider (ms)", name: "sliderSpeed", widget: "number", value: 5000}
+          - {label: "Mostrar Productos Agotados", name: "showSoldOut", widget: "boolean", value: true}
+
+  # Hero Slider
+  - name: "hero-slides"
+    label: "Diapositivas del Hero"
+    folder: "content/hero-slides"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Subtítulo", name: "subtitle", widget: "text"}
+      - {label: "Texto del Botón", name: "buttonText", widget: "string"}
+      - {label: "Imagen", name: "imageUrl", widget: "image"}
+      - {label: "Orden", name: "order", widget: "number", value: 0}
+
+  # Productos
+  - name: "products"
+    label: "Productos"
+    folder: "content/products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Nombre", name: "name", widget: "string"}
+      - {label: "Precio", name: "price", widget: "number", value: 0}
+      - {label: "Descripción", name: "description", widget: "text"}
+      - {label: "Categoría", name: "category", widget: "select", options: ["Labios", "Rostro", "Ojos", "Cuidado de Piel"]}
+      - {label: "Stock", name: "stock", widget: "number", value: 0}
+      - {label: "Imágenes", name: "images", widget: "list", field: {label: "Imagen", name: "image", widget: "image"}}
+
+  # FAQs
+  - name: "faqs"
+    label: "Preguntas Frecuentes"
+    folder: "content/faqs"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Pregunta", name: "question", widget: "string"}
+      - {label: "Respuesta", name: "answer", widget: "text"}
+      - {label: "Orden", name: "order", widget: "number", value: 0}
+
+  # Características de Información
+  - name: "info-features"
+    label: "Características de Información"
+    folder: "content/info-features"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Ícono", name: "icon", widget: "string"}
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Descripción", name: "description", widget: "text"}
+      - {label: "Orden", name: "order", widget: "number", value: 0}
+
+  # Contenido del Footer
+  - name: "footer-content"
+    label: "Contenido del Footer"
+    files:
+      - file: "content/footer-content.json"
+        label: "Footer"
+        name: "footerContent"
+        fields:
+          - {label: "Texto de Copyright", name: "copyrightText", widget: "string"}
+          - {label: "Enlaces Sociales", name: "socialLinks", widget: "list", field: {label: "Enlace", name: "link", widget: "object", fields: [{label: "Texto", name: "text", widget: "string"}, {label: "URL", name: "url", widget: "string"}]}}
+
+  # Textos Generales
+  - name: "general-texts"
+    label: "Textos Generales"
+    files:
+      - file: "content/general-texts.json"
+        label: "Textos del Sitio"
+        name: "generalTexts"
+        fields:
+          - {label: "Título del Catálogo", name: "catalogTitle", widget: "string"}
+          - {label: "Título de FAQs", name: "faqTitle", widget: "string"}
+          - {label: "Texto de Botón de Carrito", name: "cartButtonText", widget: "string"}
+          - {label: "Texto de Botón de Login", name: "loginButtonText", widget: "string"}
+          - {label: "Mensaje de Producto Agotado", name: "soldOutMessage", widget: "string"}
